@@ -1,0 +1,3 @@
+#!/bin/bash
+
+echo "[.bashrc.private] 个性化配置已加载 ✅"

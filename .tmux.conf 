@@ -1,0 +1,5 @@
+# 鼠标支持
+set -g mouse on
+
+# 选择模式用 vi 风格（搭配复制粘贴）
+setw -g mode-keys vi
