@@ -195,26 +195,31 @@ function mkcd() {
 alias map="xargs -n1"
 
 # Kubernetes
+alias kctx="kubectl config get-contexts"
+# Kuberntes plugins
 alias kubens="kubectl ns"
 alias kubectx="kubectl ctx"
+# Kind
+alias kind-new="kind create cluster --name"
+alias kind-del="kind delete cluster --name"
 
 # Tmux
-tmux-proj() {
-  local name=$(basename "$PWD" | tr . _)
+tmux-pop() {
+    local name="${1:-$(basename "$PWD" | tr . _)}"
 
-  if [ -z "$TMUX" ]; then
-    tmux new-session -s "$name" -c "$PWD"
-    return
-  fi
+    if [ -z "$TMUX" ]; then
+        tmux new-session -A -s "$name" -c "$PWD"
+        return
+    fi
 
-  tmux has-session -t "$name" 2>/dev/null
-  if [ $? != 0 ]; then
-    tmux new-session -ds "$name" -c "$PWD"
-  fi
+    tmux has-session -t "$name" 2>/dev/null
+    if [ $? != 0 ]; then
+        tmux new-session -ds "$name" -c "$PWD"
+    fi
 
-  tmux switch-client -t "$name"
+    tmux switch-client -t "$name"
 }
-alias tp="tmux-proj"
+alias tp="tmux-pop"
 
 
 ######################################################
