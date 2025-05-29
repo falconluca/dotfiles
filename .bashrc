@@ -32,7 +32,7 @@ export PATH="$PATH:/Applications/GoLand.app/Contents/MacOS"
 export PATH="$HOME/.composer/vendor/bin:$PATH" 
 # asdf
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-# . "$HOME/.local/bin/env"
+. "$HOME/.local/bin/env"
 
 export GOPROXY=https://goproxy.cn,direct
 export GO111MODULE=on
@@ -198,6 +198,24 @@ alias map="xargs -n1"
 alias kubens="kubectl ns"
 alias kubectx="kubectl ctx"
 
+# Tmux
+tmux-proj() {
+  local name=$(basename "$PWD" | tr . _)
+
+  if [ -z "$TMUX" ]; then
+    tmux new-session -s "$name" -c "$PWD"
+    return
+  fi
+
+  tmux has-session -t "$name" 2>/dev/null
+  if [ $? != 0 ]; then
+    tmux new-session -ds "$name" -c "$PWD"
+  fi
+
+  tmux switch-client -t "$name"
+}
+alias tp="tmux-proj"
+
 
 ######################################################
 # 自动命令输出
@@ -211,7 +229,7 @@ inetip
 # 启动工具
 ######################################################
 # Tmux 自动 attach
-if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
+if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
   tmux attach -t default || tmux new -s default
 fi
 # zoxide 初始化
