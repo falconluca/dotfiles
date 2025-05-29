@@ -10,6 +10,9 @@ if [ -f "$HOME/.bashrc.private" ]; then
   . "$HOME/.bashrc.private"
 fi
 
+# Homebrew 初始化
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
 ######################################################
 # 环境变量
 ######################################################
@@ -32,7 +35,6 @@ export PATH="$PATH:/Applications/GoLand.app/Contents/MacOS"
 export PATH="$HOME/.composer/vendor/bin:$PATH" 
 # asdf
 export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-. "$HOME/.local/bin/env"
 
 export GOPROXY=https://goproxy.cn,direct
 export GO111MODULE=on
@@ -51,11 +53,6 @@ shopt -s autocd
 shopt -s histappend
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
-
-######################################################
-# Homebrew 初始化
-######################################################
-eval "$(/opt/homebrew/bin/brew shellenv)"
 
 
 ######################################################
@@ -195,7 +192,7 @@ function mkcd() {
 alias map="xargs -n1"
 
 # Kubernetes
-alias kctx="kubectl config get-contexts"
+alias ksh='kubectl exec -it $(kubectl get pod -o name | fzf) -- sh'
 # Kuberntes plugins
 alias kubens="kubectl ns"
 alias kubectx="kubectl ctx"
