@@ -146,7 +146,7 @@ alias internalip="ifconfig en0 | grep inet | awk '{ print $2 }'"
 alias inetip="internalip | grep -o 'inet [0-9\.]*'"
 
 # 本地代理 VPN
-alias vpn="export http_proxy=http://127.0.0.1:1087 https_proxy=http://127.0.0.1:1087 all_proxy=socks5://127.0.0.1:1087"
+alias vpn="export http_proxy=http://127.0.0.1:7897 https_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897"
 alias vpn-ls="curl -s ipinfo.io | jq -r '.region, .country' | sed -E 'N; s/(.*)\n(.*)/location: \1\/\2/'"
 alias vpn-unset="unset http_proxy https_proxy all_proxy no_proxy"
 
@@ -196,6 +196,7 @@ alias ksh='kubectl exec -it $(kubectl get pod -o name | fzf) -- sh'
 # Kuberntes plugins
 alias kubens="kubectl ns"
 alias kubectx="kubectl ctx"
+alias kubeai="kubectl-ai --model gemini-2.5-flash-preview-04-17"
 # Kind
 alias kind-new="kind create cluster --name"
 alias kind-del="kind delete cluster --name"
@@ -216,7 +217,9 @@ tmux-pop() {
 
     tmux switch-client -t "$name"
 }
+alias t="tmux ls"
 alias tp="tmux-pop"
+alias tpd="tp default"
 
 
 ######################################################
@@ -231,9 +234,10 @@ inetip
 # 启动工具
 ######################################################
 # Tmux 自动 attach
-if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
-  tmux attach -t default || tmux new -s default
-fi
+# if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
+#   tmux attach -t default || tmux new -s default
+# fi
+
 # zoxide 初始化
 eval "$(zoxide init bash)" 
 
@@ -249,3 +253,7 @@ PS1="\n${RED}\u ${PURPLE}\w ${GREEN}\$(vcprompt)\n${RESET}=> "
 # Kubernetes PS1
 source "/opt/homebrew/opt/kube-ps1/share/kube-ps1.sh"
 PS1='\n$(kube_ps1)'$PS1
+
+# Ruby
+export PATH="$HOME/.rbenv/bin:$PATH"
+eval "$(rbenv init - bash)"
