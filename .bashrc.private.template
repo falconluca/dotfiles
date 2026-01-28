@@ -2,5 +2,3 @@
 
 export DEEPSEEK_API_KEY=""
 export GEMINI_API_KEY=""
-
-echo "[.bashrc.private] 个性化配置已加载 ✅"

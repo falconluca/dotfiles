@@ -225,9 +225,9 @@ alias tpd="tp default"
 ######################################################
 # 自动命令输出
 ######################################################
-echo -e "shell: $SHELL"
-nvm use stable | awk '{printf "%s %s %s %s\n", $3, $4, $5, $6}' # 输出当前使用的 node/npm 版本号
-inetip
+# echo -e "shell: $SHELL"
+# nvm use stable | awk '{printf "%s %s %s %s\n", $3, $4, $5, $6}' # 输出当前使用的 node/npm 版本号
+# inetip
 
 
 ######################################################
@@ -257,3 +257,5 @@ PS1='\n$(kube_ps1)'$PS1
 # Ruby
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init - bash)"
+
+export PATH="$PATH:/Users/luca/.foundry/bin"
