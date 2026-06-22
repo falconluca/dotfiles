@@ -1,3 +1,12 @@
+# OPENSPEC:START
+# OpenSpec shell completions configuration
+if [ -d "/Users/luca/.local/share/bash-completion/completions" ]; then
+  for f in "/Users/luca/.local/share/bash-completion/completions"/*; do
+    [ -f "$f" ] && . "$f"
+  done
+fi
+# OPENSPEC:END
+
 #!/bin/bash
 
 # Source global definitions
@@ -38,7 +47,8 @@ export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 export GOPROXY=https://goproxy.cn,direct
 export GO111MODULE=on
-export GOSUMDB=off
+#export GOSUMDB=off
+export GOSUMDB=sum.golang.org
 export GOPATH=$HOME/go
 export PATH=$GOPATH/bin:$PATH
 
@@ -49,10 +59,10 @@ export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 ######################################################
 # shell 基础配置（如 set -o vi / set -o emacs）
 ######################################################
-shopt -s autocd
-shopt -s histappend
-bind '"\e[A": history-search-backward'
-bind '"\e[B": history-search-forward'
+# shopt -s autocd
+# shopt -s histappend
+# bind '"\e[A": history-search-backward'
+# bind '"\e[B": history-search-forward'
 
 
 ######################################################
@@ -115,7 +125,6 @@ alias pip="pip3"
 alias pipf="pip3 freeze > requirements.txt"
 
 alias gs="git status"
-alias gcm="git commit -m"
 alias gl="git log --oneline --decorate --color"
 alias glh="git log --all --graph --decorate --oneline"
 # https://stackoverflow.com/a/9074343
@@ -149,6 +158,9 @@ alias inetip="internalip | grep -o 'inet [0-9\.]*'"
 alias vpn="export http_proxy=http://127.0.0.1:7897 https_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897"
 alias vpn-ls="curl -s ipinfo.io | jq -r '.region, .country' | sed -E 'N; s/(.*)\n(.*)/location: \1\/\2/'"
 alias vpn-unset="unset http_proxy https_proxy all_proxy no_proxy"
+
+# 数据库
+alias beekeeper='cd ~/bin/beekeeper-studio && yarn run electron:serve'
 
 # 浏览器
 function chrome() {
@@ -259,3 +271,8 @@ export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init - bash)"
 
 export PATH="$PATH:/Users/luca/.foundry/bin"
+
+# 自定义提示音
+alias can="afplay ~/bin/OpenTheCan.mp3"
+
+. "/Users/luca/.acme.sh/acme.sh.env"
