@@ -89,6 +89,17 @@ export -f cmd-cheat
 # NAVIGATION
 alias ..="cd .."
 alias ...="cd ../.."
+function mkcd() {
+	mkdir -p "$1" && cd "$1"
+}
+
+# GIT 快捷命令
+alias gs='git status -sb'
+alias ga='git add'
+alias gc='git commit'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate -20'
+alias gd='git diff'
 
 # SHORTCUT
 alias reload="source ~/.bash_profile"
