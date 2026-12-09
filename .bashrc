@@ -1,3 +1,7 @@
+export T3CODE_TELEMETRY_ENABLED=false
+export DO_NOT_TRACK=1
+
+
 # OPENSPEC:START
 # OpenSpec shell completions configuration
 if [ -d "/Users/luca/.local/share/bash-completion/completions" ]; then
@@ -95,8 +99,8 @@ alias ll="ls -lh"
 alias path="echo -e ${PATH//:/\\n}"
 alias ~="cd ~"
 alias e?='echo $?'
-alias vi='nvim'
-alias vim="nvim"
+# alias vi='nvim'
+# alias vim="nvim"
 
 alias v='fd --type f --hidden --exclude .git  | fzf-tmux -p --reverse | xargs nvim'
 
@@ -270,9 +274,33 @@ PS1='\n$(kube_ps1)'$PS1
 export PATH="$HOME/.rbenv/bin:$PATH"
 eval "$(rbenv init - bash)"
 
+# Python
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init - bash)"
+fi
+
 export PATH="$PATH:/Users/luca/.foundry/bin"
 
 # 自定义提示音
 alias can="afplay ~/bin/OpenTheCan.mp3"
 
 . "/Users/luca/.acme.sh/acme.sh.env"
+
+. "$HOME/.local/bin/env"
+
+# pnpm
+export PNPM_HOME="/Users/luca/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+alias fixime='pkill -9 TextInputMenuAgent; pkill -9 SCIM; pkill -9 inputmethod'
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac
+. "$HOME/.cargo/env"
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/luca/.local/bin:$PATH"
